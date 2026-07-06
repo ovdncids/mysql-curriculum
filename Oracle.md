@@ -71,7 +71,7 @@ CREATE TABLE USERS (
 
 ## 복합 기본 키(Composite Primary Key) 스왑(Swap)
 ```sql
-# use 디비명 (동일, 해당 SCHEMA로 이동)
+# USE 디비명; (동일, 해당 SCHEMA로 이동)
 ALTER SESSION SET CURRENT_SCHEMA = HR;
 
 DROP TABLE TB_CPK_SWAP_TST;
