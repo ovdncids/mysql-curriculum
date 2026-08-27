@@ -1,6 +1,8 @@
 # MySQL(MariaDB)
 
 ## 설치
+* [Docker](https://github.com/ovdncids/react-curriculum/blob/master/Prisma.md)
+
 ### Mac
 * https://mariadb.com/kb/ko/installing-mariadb-on-macos-using-homebrew
 ```sh
