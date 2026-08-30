@@ -1,9 +1,36 @@
 # MySQL(MariaDB)
 
-## 설치
-* [Docker](https://github.com/ovdncids/react-curriculum/blob/master/Prisma.md)
+## Docker@29.1.5 (MySQL@8.0.45, 8.4.11 또는 MariaDB@10.11.15)
+<!--
+* 사용 하는 곳
+https://github.com/ovdncids/react-curriculum/blob/master/Prisma.md
+-->
+```sh
+docker run -d ^
+  --name mysql ^
+  -p 3306:3306 ^
+  -e MYSQL_ROOT_PASSWORD=rootpassword ^
+  -e MYSQL_DATABASE=testdb ^
+  -e MYSQL_USER=testuser ^
+  -e MYSQL_PASSWORD=testpass ^
+  mysql:8.0 ^
+  --default-authentication-plugin=mysql_native_password
+```
+```sh
+docker run -d --name mysql.8.4.11 -p 3306:3306 -e MYSQL_ROOT_PASSWORD=1234 -e MYSQL_DATABASE=testdb -e MYSQL_USER=testuser -e MYSQL_PASSWORD=testpass mysql:8.4.11 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+```
+```sh
+docker run -d ^
+  --name mariadb ^
+  -p 3306:3306 ^
+  -e MARIADB_ROOT_PASSWORD=rootpassword ^
+  -e MARIADB_DATABASE=testdb ^
+  -e MARIADB_USER=testuser ^
+  -e MARIADB_PASSWORD=testpass ^
+  mariadb:10.11
+```
 
-### Mac
+## Mac
 * https://mariadb.com/kb/ko/installing-mariadb-on-macos-using-homebrew
 ```sh
 # 설치전에 telnet으로 mysql 깔려 있는지 확인
@@ -20,7 +47,7 @@ brew services stop mariadb
 mysql.server start
 ```
 
-### Windows
+## Windows
 https://mariadb.org/download
 ```
 # 설치
