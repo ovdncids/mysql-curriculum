@@ -15,6 +15,10 @@ docker run --name oracle11g -d -p 49161:1521 -e ORACLE_ALLOW_REMOTE=true wnamele
 # Username: system 또는 sys
 # Password: oracle
 ```
+<!--
+* 사용 하는 곳
+https://github.com/ovdncids/docker-curriculum/blob/master/README.md
+-->
 ```sh
 # Docker Desktop > Containers > oracle11g > Exec (기본적으로 /bin/sh 실행)
 ps -p $$ -o args=
