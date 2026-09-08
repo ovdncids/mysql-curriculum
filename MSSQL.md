@@ -104,3 +104,4 @@ docker run --name mssql2022 -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=Pass@1234" 
 ```
 * 비밀번호는 최소 `8자, 대문자, 소문자, 숫자, 특수문자`가 들어가야 서버가 실행 된다.
 * `SELECT @@VERSION;`
+* `USE master;`
