@@ -106,3 +106,21 @@ docker run --name mssql2022 -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=Pass@1234" 
 * 비밀번호는 최소 `8자, 대문자, 소문자, 숫자, 특수문자`가 들어가야 서버가 실행 된다.
 * `SELECT @@VERSION;`
 * `USE master;`
+
+### 사용자 생성 및 권한
+```sql
+-- master 권한으로 실행
+CREATE DATABASE TEST_DB COLLATE Korean_Wansung_CI_AS;
+CREATE LOGIN testuser WITH PASSWORD = 'Test@1234';
+
+USE TEST_DB;
+CREATE USER testuser FOR LOGIN testuser;
+ALTER ROLE db_owner ADD MEMBER testuser;
+
+-- testuser 권한으로 실행
+USE TEST_DB;
+CREATE TABLE a (
+  b VARCHAR(10)
+);
+SELECT * FROM a;
+```
